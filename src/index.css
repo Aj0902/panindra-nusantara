@@ -1,0 +1,73 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-panindra-gold: #D4AF37;
+  --color-panindra-dark: #0A0A0A;
+  --color-panindra-surface: #141414;
+  --color-panindra-text: #F5F5F5;
+  --color-panindra-dim: #A0A0A0;
+  --color-panindra-border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+  @apply bg-panindra-dark text-panindra-text font-sans selection:bg-panindra-gold selection:text-panindra-dark;
+}
+
+.section-title {
+  @apply font-serif text-3xl md:text-5xl font-bold mb-4 tracking-tight;
+}
+
+.section-subtitle {
+  @apply text-panindra-dim text-sm md:text-base mb-8 max-w-2xl leading-relaxed;
+}
+
+.glass-card {
+  @apply bg-white/[0.03] backdrop-blur-md border border-panindra-border rounded-xl p-6 transition-all;
+}
+
+.nav-item {
+  @apply text-panindra-dim text-[13px] uppercase tracking-widest cursor-pointer hover:text-panindra-text transition-colors;
+}
+
+.nav-item.active {
+  @apply text-panindra-text border-b border-panindra-gold;
+}
+
+.culture-item {
+  @apply flex justify-between items-center p-4 bg-white/[0.02] border-l-2 border-panindra-gold rounded-r-md hover:bg-white/[0.05] transition-all;
+}
+
+.badge-soon {
+  @apply bg-panindra-gold text-black text-[10px] font-bold px-2 py-1 rounded-full uppercase;
+}
+
+.gold-glow {
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+/* Asset Blending Utilities */
+.blend-asset {
+  /* Invert white to black, then screen mix-blend-mode to make black transparent */
+  filter: invert(1);
+  mix-blend-mode: screen;
+}
+
+.blend-asset-gold {
+  /* Invert white to black, screen it, then colorize it to Panindra Gold */
+  filter: invert(1) sepia(1) saturate(5) hue-rotate(5deg) brightness(0.9) contrast(1.2);
+  mix-blend-mode: screen;
+}
+
+.bg-pattern {
+  background-repeat: repeat;
+  background-size: 200px;
+  /* Soft blend for dark background */
+  filter: invert(1);
+  mix-blend-mode: screen;
+  opacity: 0.03;
+}
